@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Nikhil Raj — Offline Indian Accounting, GST & Utility Software Suite</title>
+<meta name="description" content="Nine tested, 100% offline single-file HTML/Python/Chrome tools for Indian CAs, SMBs, D2C sellers & freelancers. Bank2Tally, GSTR-2B Reconciler, Payroll Studio, GST Invoice + UPI QR + 45d MSME Chaser, Courier RTO Calc, ATS Resume X-Ray, Health Policy Scanner, CSV Pipeline & Chat Exporter." />
+<meta property="og:title" content="Nikhil Raj — Offline Software & Automation Suite" />
+<meta property="og:description" content="Zero subscriptions. Zero cloud uploads. One-time INR via Razorpay UPI." />
+<meta property="og:image" content="https://nikhilcoder6769.github.io/offline-india-tools/covers/cover-bundle-1280x720.png" />
+<meta property="og:type" content="website" />
+<link rel="canonical" href="https://nikhilcoder6769.github.io/offline-india-tools/" />
+<style>
+  :root {
+    --bg: #090c12;
+    --panel: #111622;
+    --panel2: #171e2f;
+    --line: #243048;
+    --text: #eef2f8;
+    --muted: #94a3b8;
+    --accent: #22d3ee;
+    --violet: #7c5cff;
+    --good: #22c55e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: radial-gradient(1100px 560px at 18% -10%, rgba(124,92,255,.20), transparent 60%),
+                radial-gradient(900px 520px at 90% 5%, rgba(34,211,238,.12), transparent 55%),
+                var(--bg);
+    color: var(--text); line-height: 1.5;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 30px 18px 80px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px;
+    border-radius: 999px; font-size: 12px; font-weight: 700;
+    color: var(--good); background: rgba(34,197,94,.12); border: 1px solid rgba(34,197,94,.3);
+  }
+  h1 { font-size: clamp(30px, 5vw, 48px); line-height: 1.08; margin: 14px 0 12px; letter-spacing: -.03em; }
+  .lead { color: var(--muted); font-size: 17px; max-width: 680px; margin: 0 0 24px; }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 34px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 11px 18px; border-radius: 11px; font-weight: 700; font-size: 14.5px;
+    text-decoration: none; cursor: pointer; border: 1px solid var(--line);
+    color: var(--text); background: var(--panel2); transition: .15s;
+  }
+  .btn:hover { border-color: var(--accent); }
+  .btn.primary {
+    background: linear-gradient(135deg, var(--violet), #4f46e5); border-color: transparent; color: #fff;
+    box-shadow: 0 10px 26px rgba(124,92,255,.32);
+  }
+  .btn.cyan {
+    background: linear-gradient(135deg, #0891b2, #2563eb); border-color: transparent; color: #fff;
+  }
+  .bundle {
+    display: grid; grid-template-columns: 1.4fr 1fr; gap: 18px; align-items: center;
+    padding: 24px; border-radius: 18px; margin-bottom: 28px;
+    background: linear-gradient(135deg, rgba(22,20,46,.95), rgba(16,25,40,.95));
+    border: 1.5px solid rgba(124,92,255,.55);
+  }
+  @media (max-width: 760px) { .bundle { grid-template-columns: 1fr; } }
+  .strike { text-decoration: line-through; color: var(--muted); font-size: 16px; margin-right: 8px; }
+  .big-price { font-size: 38px; font-weight: 800; letter-spacing: -.03em; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 28px; }
+  @media (max-width: 680px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
+    padding: 20px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .tag { font-size: 11.5px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .04em; }
+  .card h3 { margin: 0; font-size: 18px; }
+  .price-sm { font-size: 26px; font-weight: 800; }
+  ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 13.5px; flex: 1; }
+  li { margin-bottom: 6px; }
+  .test-badge {
+    font-size: 11.5px; font-weight: 700; color: #86efac;
+    background: rgba(34,197,94,.1); border: 1px solid rgba(34,197,94,.25);
+    padding: 4px 9px; border-radius: 8px; align-self: flex-start;
+  }
+  .roi-box {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px; margin-bottom: 24px;
+  }
+  .roi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 12px; }
+  input[type=range] { width: 100%; accent-color: var(--accent); }
+  .stat { background: var(--panel2); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .stat .n { font-size: 24px; font-weight: 800; color: var(--accent); }
+  .stat .l { font-size: 12px; color: var(--muted); }
+  .toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #1e293b; border: 1px solid var(--accent); color: var(--text);
+    padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 600; display: none; z-index: 99;
+  }
+  footer { text-align: center; color: var(--muted); font-size: 12.5px; margin-top: 26px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="pill">&#9679; 100% Offline &bull; One-Time Payment &bull; Razorpay UPI Checkout</span>
+  <h1>Software that pays for itself on your very first run.</h1>
+  <p class="lead">Zero subscriptions. Zero cloud uploads. Zero macro warnings. Nine tested, local-first utilities for Indian CAs, SMBs, D2C sellers, freelancers, job seekers, families, and AI power users.</p>
+
+  <div class="hero-cta">
+    <a class="btn primary" href="#bundle">Get All 9 Tools — ₹999 (Save ₹1,642)</a>
+    <a class="btn" href="#tools">Browse Individual Tools</a>
+  </div>
+
+  <div class="bundle" id="bundle">
+    <div>
+      <div class="tag" style="color:#c4b5fd;">Best Value &bull; All-9-in-1 Offline Suite</div>
+      <h2 style="margin:6px 0 8px;font-size:26px;">Own all 9 utilities forever in one download</h2>
+      <p style="margin:0;color:var(--muted);font-size:14.5px;">Bank2Tally, GSTR-2B Reconciler, Payroll Studio, GST Invoice + UPI QR + 45d Chaser, Courier RTO Calc, ATS Resume X-Ray, Health Policy Red-Flag Scanner, CSV Excel Pipeline, and Multi-LLM Chat Exporter MV3.</p>
+    </div>
+    <div style="text-align:left;">
+      <div><span class="strike">₹2,641</span><span class="big-price">₹999</span></div>
+      <div style="font-size:12.5px;color:#86efac;margin-bottom:12px;">One-time INR via UPI &bull; Instant ZIP delivery</div>
+      <a class="btn primary" style="width:100%;" data-buy="bundle" href="#bundle">Buy Complete Suite (₹999)</a>
+    </div>
+  </div>
+
+  <div class="grid" id="tools">
+    <div class="card">
+      <div class="tag">Business &amp; Finance</div>
+      <h3>Bank2Tally Statement Parser</h3>
+      <div class="price-sm">₹499</div>
+      <ul>
+        <li>HDFC, ICICI, SBI, Axis &amp; Kotak PDF text / CSV</li>
+        <li>Stitches wrapped multi-line narrations</li>
+        <li>Mathematical running-balance tamper check</li>
+        <li>Exports Excel-safe CSV + TallyPrime XML vouchers</li>
+      </ul>
+      <div class="test-badge">&#10003; Unit + E2E Tests Passed</div>
+      <a class="btn cyan" data-buy="bank2tally" href="#tools">Get Bank2Tally (₹499)</a>
+    </div>
+
+    <div class="card">
+      <div class="tag">GST Compliance</div>
+      <h3>GSTR-2B vs Books Reconciler</h3>
+      <div class="price-sm">₹299</div>
+      <ul>
+        <li>Native GSTN GSTR-2B JSON + Tally/Zoho CSV</li>
+        <li>Smart match (<code>INV/0042/26-27</code> == <code>INV-42</code>)</li>
+        <li>Mod-36 GSTIN checksum &amp; multi-rate grouping</li>
+        <li>1-click WhatsApp vendor follow-up messages</li>
+      </ul>
+      <div class="test-badge">&#10003; Unit + E2E Tests Passed</div>
+      <a class="btn cyan" data-buy="gstRecon" href="#tools">Get GST Reconciler (₹299)</a>
+    </div>
+
+    <div class="card">
+      <div class="tag">Automation &amp; Data</div>
+      <h3>CSV Scrubber &amp; Excel Pipeline</h3>
+      <div class="price-sm">₹249</div>
+      <ul>
+        <li>Zero-dep Python stdlib CLI (+ <code>openpyxl</code>)</li>
+        <li>Styled 3-tab <code>.xlsx</code> (Clean, Dupes, Summary)</li>
+        <li><code>+91</code> phone, email, date, <code>₹</code> &amp; GSTIN checks</li>
+        <li>Optional Telegram summary webhook</li>
+      </ul>
+      <div class="test-badge">&#10003; 9/9 Python Tests Passed</div>
+      <a class="btn cyan" data-buy="csvScrub" href="#tools">Get CSV Scrubber (₹249)</a>
+    </div>
+
+    <div class="card">
+      <div class="tag">AI Productivity &bull; MV3</div>
+      <h3>Multi-LLM Chat Exporter</h3>
+      <div class="price-sm">₹199</div>
+      <ul>
+        <li>ChatGPT, Claude &amp; Gemini (100% local MV3)</li>
+        <li>Obsidian Markdown + YAML frontmatter</li>
+        <li>Print-ready HTML/PDF (intact code &amp; tables)</li>
+        <li>Structured JSON, zero remote permissions</li>
+      </ul>
+      <div class="test-badge">&#10003; 17/17 Node Tests Passed</div>
+      <a class="btn cyan" data-buy="chatExporter" href="#tools">Get Chat Exporter (₹199)</a>
+    </div>
+
+    <div class="card">
+      <div class="tag">SMB Payroll &bull; Fix My Itch #105</div>
+      <h3>Micro-Team Payroll &amp; PDF Payslips</h3>
+      <div class="price-sm">₹399</div>
+      <ul>
+        <li>Built for Indian teams of 1–15 staff (offline HTML)</li>
+        <li>LOP, Paid Leave, OT, Bonus &amp; Advance math</li>
+        <li>Optional PF (₹1,800 cap), ESI, PT &amp; TDS toggles</li>
+        <li>Batch A4 PDF payslips + Excel-ready CSV</li>
+      </ul>
+      <div class="test-badge">&#10003; 8/8 Node Tests Passed</div>
+      <a class="btn cyan" data-buy="payrollStudio" href="#tools">Get Payroll Studio (₹399)</a>
+    </div>
+
+    <div class="card">
+      <div class="tag">MSME Billing &bull; Fix My Itch #9</div>
+      <h3>GST Invoice, UPI QR &amp; 45d Chaser</h3>
+      <div class="price-sm">₹299</div>
+      <ul>
+        <li>Auto CGST+SGST vs IGST (38 states) + Non-GST</li>
+        <li>Real offline ISO/IEC 18004 pure-JS UPI QR code</li>
+        <li>Section 43B(h) 45-day aging alerts &amp; tracking</li>
+        <li>1-click WhatsApp Polite / Firm / 43B(h) copy</li>
+      </ul>
+      <div class="test-badge">&#10003; 8/8 Tests + QR Round-Trip OK</div>
+      <a class="btn cyan" data-buy="invoiceChaser" href="#tools">Get Invoice Chaser (₹299)</a>
+    </div>
+
+    <div class="card">
+      <div class="tag">D2C Logistics &bull; Fix My Itch #131</div>
+      <h3>Courier Rate-Card &amp; RTO Calc</h3>
+      <div class="price-sm">₹299</div>
+      <ul>
+        <li>Dead vs Volumetric weight slabs (Zones A–E)</li>
+        <li>COD fees, RTO multiplier &amp; 18% GST freight</li>
+        <li>Expected net profit &amp; break-even RTO %</li>
+        <li>Batch Orders CSV cheapest-carrier rank</li>
+      </ul>
+      <div class="test-badge">&#10003; 5/5 Node Tests Passed</div>
+      <a class="btn cyan" data-buy="rtoCalc" href="#tools">Get Courier RTO Calc (₹299)</a>
+    </div>
+
+    <div class="card">
+      <div class="tag">Career &amp; Jobs &bull; Fix My Itch #46</div>
+      <h3>ATS Resume X-Ray &amp; Matcher</h3>
+      <div class="price-sm">₹199</div>
+      <ul>
+        <li>True PDF reading-order paste check (0 uploads)</li>
+        <li>Multi-word skills (Next.js, CI/CD, SQL, Tally)</li>
+        <li>Flags Canva/pipe traps &amp; unquantified bullets</li>
+        <li>1-click downloadable Markdown audit report</li>
+      </ul>
+      <div class="test-badge">&#10003; 4/4 Node Tests Passed</div>
+      <a class="btn cyan" data-buy="atsXray" href="#tools">Get ATS Resume X-Ray (₹199)</a>
+    </div>
+
+    <div class="card" style="grid-column: 1 / -1;">
+      <div class="tag">Personal Finance &bull; Fix My Itch #50</div>
+      <h3>Health Insurance Policy Red-Flag Scanner</h3>
+      <div class="price-sm">₹199</div>
+      <ul>
+        <li>12 Indian claim-trap rules (Room-Rent Cap, Proportionate Deduction, Co-Pay, Disease Sub-Limits, Consumables, PED)</li>
+        <li>Interactive Room-Rent Proportionate Deduction ₹ Loss Simulator + printable Agent Q&amp;A checklist</li>
+      </ul>
+      <div class="test-badge">&#10003; 3/3 Node Tests Passed</div>
+      <a class="btn cyan" style="align-self:flex-start;" data-buy="policyScanner" href="#tools">Get Policy Scanner (₹199)</a>
+    </div>
+  </div>
+
+  <div class="roi-box">
+    <h3 style="margin:0 0 4px;">Quick ROI Calculator vs. Subscriptions</h3>
+    <p style="margin:0;color:var(--muted);font-size:13.5px;">Estimate what you save switching from typical ₹999–₹5,999/yr SaaS accounting/utility subscriptions:</p>
+    <div style="margin-top:14px;">
+      <label style="font-size:13px;color:var(--muted);">Clients / Accounts managed per month: <strong id="cVal" style="color:var(--text);">5</strong></label>
+      <input type="range" id="clients" min="1" max="30" value="5" />
+    </div>
+    <div class="roi-grid">
+      <div class="stat"><div class="n" id="hrsSaved">15 hrs/mo</div><div class="l">Manual cleanup &amp; matching saved</div></div>
+      <div class="stat"><div class="n" id="yrSaved">₹5,000/yr</div><div class="l">Typical SaaS fee avoided vs. ₹999 once</div></div>
+      <div class="stat"><div class="n">100%</div><div class="l">Private — zero bytes leave your laptop</div></div>
+    </div>
+  </div>
+
+  <footer>&copy; 2026 Nikhil Raj &bull; Offline Automation Suite &bull; Checkout powered by Razorpay UPI on Voompad</footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// === 10 PM CONFIG: Paste your live Voompad product URLs here ===
+const PAY_LINKS = {
+  bundle: "https://nikhilraj.voompad.com/all-9-in-1-offline-utility-suite-bundle-save-1642",
+  bank2tally: "https://nikhilraj.voompad.com/bank2tally-offline-indian-bank-statement-parser-csv-tally-xml",
+  gstRecon: "https://nikhilraj.voompad.com/offline-gstr-2b-vs-purchase-register-reconciler",
+  csvScrub: "https://nikhilraj.voompad.com/csv-data-scrubber-styled-3-tab-excel-pipeline-python-cli",
+  chatExporter: "https://nikhilraj.voompad.com/multi-llm-chat-exporter-chrome-mv3-obsidian-pdf-json",
+  payrollStudio: "https://nikhilraj.voompad.com/micro-team-monthly-payroll-pdf-payslip-studio-offline",
+  invoiceChaser: "https://nikhilraj.voompad.com/gst-invoice-offline-upi-qr-45-day-msme-chaser",
+  rtoCalc: "https://nikhilraj.voompad.com/offline-courier-rate-card-comparator-rto-margin-calc",
+  atsXray: "https://nikhilraj.voompad.com/offline-ats-resume-x-ray-keyword-matcher",
+  policyScanner: "https://nikhilraj.voompad.com/offline-health-insurance-policy-red-flag-scanner-india"
+};
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.style.display = "block";
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => { el.style.display = "none"; }, 2600);
+}
+
+document.querySelectorAll("[data-buy]").forEach(btn => {
+  const key = btn.getAttribute("data-buy");
+  const url = (PAY_LINKS[key] || "").trim();
+  if (url) {
+    btn.href = url;
+    btn.target = "_blank";
+    btn.rel = "noopener noreferrer";
+  } else {
+    btn.addEventListener("click", e => {
+      e.preventDefault();
+      showToast("Add your live Voompad URL for '" + key + "' inside PAY_LINKS in index.html!");
+    });
+  }
+});
+
+const slider = document.getElementById("clients");
+function updateROI() {
+  const n = Number(slider.value);
+  document.getElementById("cVal").textContent = String(n);
+  document.getElementById("hrsSaved").textContent = (n * 3) + " hrs/mo";
+  const saasYr = n <= 3 ? 3500 : (n <= 10 ? 5999 : 11999);
+  document.getElementById("yrSaved").textContent = "₹" + (saasYr - 999).toLocaleString("en-IN") + "/yr";
+}
+slider.addEventListener("input", updateROI);
+updateROI();
+</script>
+</body>
+</html>

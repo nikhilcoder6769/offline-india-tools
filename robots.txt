@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nikhilcoder6769.github.io/offline-india-tools/sitemap.xml
