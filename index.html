@@ -6,10 +6,21 @@
 <title>Nikhil Raj — Free GSTIN / 43B(h) / Room-Rent Calculators & Offline India Suite</title>
 <meta name="description" content="Free offline GSTIN Mod-36 validator, MSME Section 43B(h) 45-day deadline calculator, and health insurance room-rent loss estimator — plus 9 one-time INR offline utilities for Indian CAs, SMBs, D2C sellers & devs." />
 <meta property="og:title" content="Free GSTIN / 43B(h) Calculators & Offline India Utility Suite" />
-<meta property="og:description" content="100% browser-local. Zero uploads. Zero subscriptions. Instant UPI checkout on Voompad." />
+<meta property="og:description" content="100% browser-local. Zero uploads. Zero subscriptions. Real UI previews & instant UPI checkout on Voompad." />
 <meta property="og:image" content="https://nikhilcoder6769.github.io/offline-india-tools/covers/cover-bundle-1280x720.png" />
 <meta property="og:type" content="website" />
 <link rel="canonical" href="https://nikhilcoder6769.github.io/offline-india-tools/" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Offline India Utility Suite (9-in-1)",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web Browser (100% Offline HTML), Windows, macOS, Linux",
+  "offers": { "@type": "Offer", "price": "999", "priceCurrency": "INR", "url": "https://nikhilraj.voompad.com/all-9-in-1-offline-utility-suite-bundle-save-1642" },
+  "author": { "@type": "Person", "name": "Nikhil Raj", "url": "https://nikhilraj.voompad.com" }
+}
+</script>
 <style>
   :root {
     --bg: #090c12;
@@ -77,6 +88,27 @@
     font-size: 11.5px; font-weight: 700; color: #86efac;
     background: rgba(34,197,94,.1); border: 1px solid rgba(34,197,94,.25);
     padding: 4px 9px; border-radius: 8px; align-self: flex-start;
+  }
+  .preview-shot {
+    width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top center;
+    border-radius: 10px; border: 1px solid var(--line); background: #0b1120; cursor: zoom-in;
+    transition: transform .18s ease, border-color .18s ease;
+  }
+  .preview-shot:hover { transform: scale(1.015); border-color: var(--accent); }
+  .lightbox {
+    position: fixed; inset: 0; background: rgba(4, 7, 15, .90); backdrop-filter: blur(8px);
+    display: none; align-items: center; justify-content: center; padding: 18px; z-index: 200;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 96vw; max-height: 88vh; border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(0,0,0,.6); }
+  .lb-close {
+    position: fixed; top: 16px; right: 16px; width: 42px; height: 42px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--panel); color: var(--text); font-size: 22px; cursor: pointer;
+  }
+  @media (max-width: 680px) {
+    .wrap { padding: 18px 12px 64px; }
+    .bundle { padding: 18px; }
+    .btn { min-height: 44px; }
   }
   .roi-box {
     background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px; margin-bottom: 24px;
@@ -210,6 +242,7 @@
     <div class="card">
       <div class="tag">Business &amp; Finance</div>
       <h3>Bank2Tally Statement Parser</h3>
+      <img class="preview-shot" src="previews/bank2tally.jpg" alt="Bank2Tally UI preview" loading="lazy" />
       <div class="price-sm">₹499</div>
       <ul>
         <li>HDFC, ICICI, SBI, Axis &amp; Kotak PDF text / CSV</li>
@@ -224,6 +257,7 @@
     <div class="card">
       <div class="tag">GST Compliance</div>
       <h3>GSTR-2B vs Books Reconciler</h3>
+      <img class="preview-shot" src="previews/gst-recon.jpg" alt="GSTR-2B Reconciler UI preview" loading="lazy" />
       <div class="price-sm">₹299</div>
       <ul>
         <li>Native GSTN GSTR-2B JSON + Tally/Zoho CSV</li>
@@ -266,6 +300,7 @@
     <div class="card">
       <div class="tag">SMB Payroll &bull; Fix My Itch #105</div>
       <h3>Micro-Team Payroll &amp; PDF Payslips</h3>
+      <img class="preview-shot" src="previews/payroll-studio.jpg" alt="Payroll Studio UI preview" loading="lazy" />
       <div class="price-sm">₹399</div>
       <ul>
         <li>Built for Indian teams of 1–15 staff (offline HTML)</li>
@@ -280,6 +315,7 @@
     <div class="card">
       <div class="tag">MSME Billing &bull; Fix My Itch #9</div>
       <h3>GST Invoice, UPI QR &amp; 45d Chaser</h3>
+      <img class="preview-shot" src="previews/invoice-chaser.jpg" alt="GST Invoice & UPI QR UI preview" loading="lazy" />
       <div class="price-sm">₹299</div>
       <ul>
         <li>Auto CGST+SGST vs IGST (38 states) + Non-GST</li>
@@ -294,6 +330,7 @@
     <div class="card">
       <div class="tag">D2C Logistics &bull; Fix My Itch #131</div>
       <h3>Courier Rate-Card &amp; RTO Calc</h3>
+      <img class="preview-shot" src="previews/rto-calc.jpg" alt="Courier RTO Calculator UI preview" loading="lazy" />
       <div class="price-sm">₹299</div>
       <ul>
         <li>Dead vs Volumetric weight slabs (Zones A–E)</li>
@@ -308,6 +345,7 @@
     <div class="card">
       <div class="tag">Career &amp; Jobs &bull; Fix My Itch #46</div>
       <h3>ATS Resume X-Ray &amp; Matcher</h3>
+      <img class="preview-shot" src="previews/ats-xray.jpg" alt="ATS Resume X-Ray UI preview" loading="lazy" />
       <div class="price-sm">₹199</div>
       <ul>
         <li>True PDF reading-order paste check (0 uploads)</li>
@@ -322,6 +360,7 @@
     <div class="card" style="grid-column: 1 / -1;">
       <div class="tag">Personal Finance &bull; Fix My Itch #50</div>
       <h3>Health Insurance Policy Red-Flag Scanner</h3>
+      <img class="preview-shot" src="previews/policy-scanner.jpg" alt="Health Policy Scanner UI preview" loading="lazy" />
       <div class="price-sm">₹199</div>
       <ul>
         <li>12 Indian claim-trap rules (Room-Rent Cap, Proportionate Deduction, Co-Pay, Disease Sub-Limits, Consumables, PED)</li>
@@ -349,6 +388,10 @@
   <footer>&copy; 2026 Nikhil Raj &bull; Offline Automation Suite &bull; Checkout powered by Razorpay UPI on Voompad</footer>
 </div>
 
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Screenshot preview">
+  <button class="lb-close" type="button" id="lbClose" aria-label="Close preview">&times;</button>
+  <img id="lbImg" src="" alt="" />
+</div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -476,6 +519,13 @@ document.querySelectorAll("[data-buy]").forEach(btn => {
     });
   }
 });
+
+const lb = document.getElementById("lightbox"), lbImg = document.getElementById("lbImg");
+document.querySelectorAll(".preview-shot").forEach(img => {
+  img.addEventListener("click", () => { lbImg.src = img.src; lbImg.alt = img.alt; lb.classList.add("open"); });
+});
+lb.addEventListener("click", e => { if (e.target === lb || e.target.id === "lbClose") lb.classList.remove("open"); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("open"); });
 
 const slider = document.getElementById("clients");
 function updateROI() {
