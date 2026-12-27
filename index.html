@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Nikhil Raj — Offline Indian Accounting, GST & Utility Software Suite</title>
-<meta name="description" content="Nine tested, 100% offline single-file HTML/Python/Chrome tools for Indian CAs, SMBs, D2C sellers & freelancers. Bank2Tally, GSTR-2B Reconciler, Payroll Studio, GST Invoice + UPI QR + 45d MSME Chaser, Courier RTO Calc, ATS Resume X-Ray, Health Policy Scanner, CSV Pipeline & Chat Exporter." />
-<meta property="og:title" content="Nikhil Raj — Offline Software & Automation Suite" />
-<meta property="og:description" content="Zero subscriptions. Zero cloud uploads. One-time INR via Razorpay UPI." />
+<title>Nikhil Raj — Free GSTIN / 43B(h) / Room-Rent Calculators & Offline India Suite</title>
+<meta name="description" content="Free offline GSTIN Mod-36 validator, MSME Section 43B(h) 45-day deadline calculator, and health insurance room-rent loss estimator — plus 9 one-time INR offline utilities for Indian CAs, SMBs, D2C sellers & devs." />
+<meta property="og:title" content="Free GSTIN / 43B(h) Calculators & Offline India Utility Suite" />
+<meta property="og:description" content="100% browser-local. Zero uploads. Zero subscriptions. Instant UPI checkout on Voompad." />
 <meta property="og:image" content="https://nikhilcoder6769.github.io/offline-india-tools/covers/cover-bundle-1280x720.png" />
 <meta property="og:type" content="website" />
 <link rel="canonical" href="https://nikhilcoder6769.github.io/offline-india-tools/" />
@@ -91,6 +91,31 @@
     background: #1e293b; border: 1px solid var(--accent); color: var(--text);
     padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 600; display: none; z-index: 99;
   }
+  .free-zone {
+    background: linear-gradient(135deg, rgba(16,28,44,.95), rgba(15,23,38,.95));
+    border: 1.5px solid rgba(34,211,238,.45); border-radius: 18px; padding: 22px; margin-bottom: 30px;
+  }
+  .free-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 16px; }
+  .tab-btn {
+    padding: 8px 14px; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--panel); color: var(--muted); font-weight: 700; font-size: 13px; cursor: pointer;
+  }
+  .tab-btn.active { background: rgba(34,211,238,.16); border-color: var(--accent); color: var(--text); }
+  .free-panel { display: none; }
+  .free-panel.active { display: block; }
+  .field-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 12px; }
+  .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+  .field input, .field select {
+    width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line);
+    background: #0b1120; color: var(--text); font-size: 14px; font-family: inherit;
+  }
+  .free-out {
+    padding: 12px 14px; border-radius: 12px; background: #0b1120; border: 1px solid var(--line);
+    font-size: 13.5px; color: var(--text); line-height: 1.55;
+  }
+  .ok-txt { color: #86efac; font-weight: 700; }
+  .warn-txt { color: #fde68a; font-weight: 700; }
+  .bad-txt { color: #fca5a5; font-weight: 700; }
   footer { text-align: center; color: var(--muted); font-size: 12.5px; margin-top: 26px; }
 </style>
 </head>
@@ -103,6 +128,69 @@
   <div class="hero-cta">
     <a class="btn primary" href="#bundle">Get All 9 Tools — ₹999 (Save ₹1,642)</a>
     <a class="btn" href="#tools">Browse Individual Tools</a>
+  </div>
+
+  <div class="free-zone" id="free-tools">
+    <div class="tag">Try Free Before You Buy &bull; Runs 100% in Your Browser</div>
+    <h2 style="margin:6px 0 4px;font-size:23px;">3 Free Instant India Calculators (Zero Uploads)</h2>
+    <p style="margin:0;color:var(--muted);font-size:13.5px;">Verify a GSTIN checksum, check a Section 43B(h) 45-day MSME deadline, or estimate room-rent proportionate claim deduction in seconds.</p>
+    <div class="free-tabs">
+      <button class="tab-btn active" type="button" data-tab="gstin">GSTIN Checksum</button>
+      <button class="tab-btn" type="button" data-tab="msme">MSME 45-Day 43B(h)</button>
+      <button class="tab-btn" type="button" data-tab="room">Room-Rent Loss Calc</button>
+    </div>
+
+    <div class="free-panel active" id="panel-gstin">
+      <div class="field-row">
+        <div class="field">
+          <label for="fGstin">15-Character Indian GSTIN</label>
+          <input id="fGstin" type="text" maxlength="15" value="29AABCU9603R1ZJ" placeholder="e.g. 29AABCU9603R1ZJ" />
+        </div>
+      </div>
+      <div class="free-out" id="outGstin"></div>
+      <div style="margin-top:10px;font-size:12.5px;color:var(--muted);">Need full GSTN GSTR-2B JSON vs Tally/Zoho reconciliation? <a style="color:var(--accent);" href="https://nikhilraj.voompad.com/offline-gstr-2b-vs-purchase-register-reconciler" target="_blank" rel="noopener">Get Offline GSTR-2B Reconciler (₹299) &rarr;</a></div>
+    </div>
+
+    <div class="free-panel" id="panel-msme">
+      <div class="field-row">
+        <div class="field">
+          <label for="fInvDate">Invoice / Delivery Date</label>
+          <input id="fInvDate" type="date" />
+        </div>
+        <div class="field">
+          <label for="fTerms">Written Credit Agreement?</label>
+          <select id="fTerms">
+            <option value="45">Yes — written agreement (max 45 days)</option>
+            <option value="15">No written agreement (15 days)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fInvAmt">Invoice Amount (₹)</label>
+          <input id="fInvAmt" type="number" min="0" value="50000" />
+        </div>
+      </div>
+      <div class="free-out" id="outMsme"></div>
+      <div style="margin-top:10px;font-size:12.5px;color:var(--muted);">Need GST invoices + real offline UPI QR + 1-click WhatsApp 43B(h) chasers? <a style="color:var(--accent);" href="https://nikhilraj.voompad.com/gst-invoice-offline-upi-qr-45-day-msme-chaser" target="_blank" rel="noopener">Get Invoice &amp; MSME Chaser (₹299) &rarr;</a></div>
+    </div>
+
+    <div class="free-panel" id="panel-room">
+      <div class="field-row">
+        <div class="field">
+          <label for="fCap">Policy Room-Rent Cap (₹/day)</label>
+          <input id="fCap" type="number" min="500" value="5000" />
+        </div>
+        <div class="field">
+          <label for="fActual">Actual Room Taken (₹/day)</label>
+          <input id="fActual" type="number" min="500" value="10000" />
+        </div>
+        <div class="field">
+          <label for="fBill">Total Hospital Bill (₹)</label>
+          <input id="fBill" type="number" min="0" value="300000" />
+        </div>
+      </div>
+      <div class="free-out" id="outRoom"></div>
+      <div style="margin-top:10px;font-size:12.5px;color:var(--muted);">Want to scan your entire Indian health policy text for 12 hidden claim traps? <a style="color:var(--accent);" href="https://nikhilraj.voompad.com/offline-health-insurance-policy-red-flag-scanner-india" target="_blank" rel="noopener">Get Policy Red-Flag Scanner (₹199) &rarr;</a></div>
+    </div>
   </div>
 
   <div class="bundle" id="bundle">
@@ -277,6 +365,94 @@ const PAY_LINKS = {
   atsXray: "https://nikhilraj.voompad.com/offline-ats-resume-x-ray-keyword-matcher",
   policyScanner: "https://nikhilraj.voompad.com/offline-health-insurance-policy-red-flag-scanner-india"
 };
+
+const STATES = {
+  "01":"Jammu & Kashmir","02":"Himachal Pradesh","03":"Punjab","04":"Chandigarh","05":"Uttarakhand",
+  "06":"Haryana","07":"Delhi","08":"Rajasthan","09":"Uttar Pradesh","10":"Bihar","11":"Sikkim",
+  "12":"Arunachal Pradesh","13":"Nagaland","14":"Manipur","15":"Mizoram","16":"Tripura","17":"Meghalaya",
+  "18":"Assam","19":"West Bengal","20":"Jharkhand","21":"Odisha","22":"Chhattisgarh","23":"Madhya Pradesh",
+  "24":"Gujarat","26":"Dadra & Nagar Haveli and Daman & Diu","27":"Maharashtra","29":"Karnataka","30":"Goa",
+  "31":"Lakshadweep","32":"Kerala","33":"Tamil Nadu","34":"Puducherry","35":"Andaman & Nicobar",
+  "36":"Telangana","37":"Andhra Pradesh","38":"Ladakh"
+};
+const C36 = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+function gstinCheckChar(s14) {
+  let factor = 2, sum = 0;
+  for (let i = s14.length - 1; i >= 0; i--) {
+    const code = C36.indexOf(s14[i]);
+    if (code < 0) return null;
+    let add = factor * code;
+    factor = factor === 2 ? 1 : 2;
+    add = Math.floor(add / 36) + (add % 36);
+    sum += add;
+  }
+  const rem = sum % 36;
+  return C36[(36 - rem) % 36];
+}
+function checkGstin() {
+  const raw = (document.getElementById("fGstin").value || "").toUpperCase().trim();
+  const out = document.getElementById("outGstin");
+  if (!raw) { out.textContent = "Enter a 15-character GSTIN to validate state code, PAN format, and Mod-36 checksum."; return; }
+  if (!/^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$/.test(raw)) {
+    out.innerHTML = "<span class='bad-txt'>Invalid structure</span> — expected 15 chars (2-digit state + 10-char PAN + entity + Z + check digit).";
+    return;
+  }
+  const st = STATES[raw.slice(0, 2)];
+  const exp = gstinCheckChar(raw.slice(0, 14));
+  const ok = exp === raw[14];
+  const stateTxt = st ? st + " (" + raw.slice(0, 2) + ")" : "Unknown state code " + raw.slice(0, 2);
+  if (ok && st) {
+    out.innerHTML = "<span class='ok-txt'>VALID Mod-36 GSTIN</span> &bull; State: <strong>" + stateTxt + "</strong> &bull; PAN: <strong>" + raw.slice(2, 12) + "</strong> &bull; Check digit: <strong>" + raw[14] + "</strong>";
+  } else {
+    out.innerHTML = "<span class='bad-txt'>CHECKSUM MISMATCH</span> &bull; Got <strong>" + raw[14] + "</strong>, expected <strong>" + exp + "</strong> &bull; State: " + stateTxt;
+  }
+}
+function checkMsme() {
+  const dStr = document.getElementById("fInvDate").value;
+  const days = Number(document.getElementById("fTerms").value);
+  const amt = Number(document.getElementById("fInvAmt").value) || 0;
+  const out = document.getElementById("outMsme");
+  if (!dStr) { out.textContent = "Pick an invoice date."; return; }
+  const inv = new Date(dStr + "T00:00:00");
+  const due = new Date(inv.getTime() + days * 86400000);
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const diff = Math.round((due.getTime() - today.getTime()) / 86400000);
+  const dueTxt = due.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+  const estTax = Math.round(amt * 0.30);
+  if (diff < 0) {
+    out.innerHTML = "<span class='bad-txt'>OVERDUE by " + Math.abs(diff) + " day(s)</span> (due " + dueTxt + "). At 30% bracket, unpaid Micro/Small MSME expense of <strong>₹" + amt.toLocaleString("en-IN") + "</strong> risks ~<strong>₹" + estTax.toLocaleString("en-IN") + "</strong> Section 43B(h) tax disallowance if unpaid at FY close.";
+  } else {
+    out.innerHTML = "<span class='ok-txt'>" + diff + " day(s) remaining</span> — statutory 43B(h) due date is <strong>" + dueTxt + "</strong> (" + days + "-day limit). Confirm supplier Udyam Micro/Small status with your CA.";
+  }
+}
+function checkRoom() {
+  const cap = Number(document.getElementById("fCap").value) || 1;
+  const act = Number(document.getElementById("fActual").value) || 1;
+  const bill = Number(document.getElementById("fBill").value) || 0;
+  const out = document.getElementById("outRoom");
+  if (act <= cap) {
+    out.innerHTML = "<span class='ok-txt'>No proportionate deduction</span> — actual room (₹" + act.toLocaleString("en-IN") + "/day) is within your policy cap (₹" + cap.toLocaleString("en-IN") + "/day).";
+    return;
+  }
+  const ratio = cap / act;
+  const payable = Math.round(bill * ratio);
+  const loss = bill - payable;
+  out.innerHTML = "<span class='warn-txt'>Proportionate ratio: " + Math.round(ratio * 100) + "%</span> — insurer may cut linked hospital charges proportionally: approx. <strong>₹" + payable.toLocaleString("en-IN") + "</strong> eligible vs. <span class='bad-txt'>₹" + loss.toLocaleString("en-IN") + " out-of-pocket</span> (illustration; check exact policy wording for non-linked items).";
+}
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".free-panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
+  });
+});
+const defD = new Date(Date.now() - 50 * 86400000);
+document.getElementById("fInvDate").value = defD.toISOString().slice(0, 10);
+["fGstin"].forEach(id => document.getElementById(id).addEventListener("input", checkGstin));
+["fInvDate", "fTerms", "fInvAmt"].forEach(id => document.getElementById(id).addEventListener("input", checkMsme));
+["fCap", "fActual", "fBill"].forEach(id => document.getElementById(id).addEventListener("input", checkRoom));
+checkGstin(); checkMsme(); checkRoom();
 
 function showToast(msg) {
   const el = document.getElementById("toast");
