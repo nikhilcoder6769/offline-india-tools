@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Nikhil Raj — Free GSTIN / 43B(h) / Room-Rent Calculators & Offline India Suite</title>
-<meta name="description" content="Free offline GSTIN Mod-36 validator, MSME Section 43B(h) 45-day deadline calculator, and health insurance room-rent loss estimator — plus 9 one-time INR offline utilities for Indian CAs, SMBs, D2C sellers & devs." />
-<meta property="og:title" content="Free GSTIN / 43B(h) Calculators & Offline India Utility Suite" />
-<meta property="og:description" content="100% browser-local. Zero uploads. Zero subscriptions. Real UI previews & instant UPI checkout on Voompad." />
+<title>Offline India Tools — Free GSTIN, MSME 43B(h) &amp; Room-Rent Calculators</title>
+<meta name="description" content="Free browser-local GSTIN checksum checker, MSME 45-day payment deadline calculator, and room-rent deduction estimator — plus nine one-time offline tools for Indian small businesses, accountants, and freelancers." />
+<meta property="og:title" content="Offline India Tools — Free Calculators &amp; 9 Local-First Apps" />
+<meta property="og:description" content="Check GST numbers, bank statements, payroll, and insurance policies on your own device. No uploads, no account, no monthly fee." />
 <meta property="og:image" content="https://nikhilcoder6769.github.io/offline-india-tools/covers/cover-bundle-1280x720.png" />
 <meta property="og:type" content="website" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Free GSTIN / 43B(h) Calculators & Offline India Utility Suite" />
-<meta name="twitter:description" content="100% browser-local. Zero uploads. Zero subscriptions. Real UI previews & instant UPI checkout on Voompad." />
+<meta name="twitter:title" content="Offline India Tools — Free Calculators &amp; 9 Local-First Apps" />
+<meta name="twitter:description" content="Check GST numbers, bank statements, payroll, and insurance policies on your own device. No uploads, no account, no monthly fee." />
 <meta name="twitter:image" content="https://nikhilcoder6769.github.io/offline-india-tools/covers/cover-bundle-1280x720.png" />
 <link rel="canonical" href="https://nikhilcoder6769.github.io/offline-india-tools/" />
 <script type="application/ld+json">
@@ -30,457 +30,772 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    {"@type": "Question", "name": "Does any bank statement, GST JSON, or policy file leave my device?", "acceptedAnswer": {"@type": "Answer", "text": "No. Every free calculator and paid HTML utility runs 100% locally in your browser with zero cloud uploads, zero logins, and zero tracking."}},
-    {"@type": "Question", "name": "Is this a monthly subscription?", "acceptedAnswer": {"@type": "Answer", "text": "No. The 3 quick calculators are completely free. Each full offline utility is a one-time INR payment (₹199–₹499) or ₹999 for all 9 tools forever."}},
-    {"@type": "Question", "name": "Does it work on mobile phones and Windows/Mac laptops?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. All 7 HTML apps feature responsive mobile + desktop UIs and run offline in Chrome, Edge, Safari, or Firefox. The CSV scrubber is a Python CLI and Chat Exporter is a Chrome MV3 extension."}},
-    {"@type": "Question", "name": "How do I pay and receive the files?", "acceptedAnswer": {"@type": "Answer", "text": "Checkout uses Razorpay UPI/cards on Voompad (nikhilraj.voompad.com) with instant ZIP download immediately after payment."}}
+    {"@type": "Question", "name": "Does any bank statement, GST JSON, or policy file leave my device?", "acceptedAnswer": {"@type": "Answer", "text": "No. Every free calculator and paid HTML tool runs locally inside your browser with no cloud uploads, no logins, and no tracking."}},
+    {"@type": "Question", "name": "Is this a monthly subscription?", "acceptedAnswer": {"@type": "Answer", "text": "No. The three calculators are free forever. Each full offline tool is a one-time INR payment (₹199–₹499), or ₹999 for all nine together."}},
+    {"@type": "Question", "name": "Does it work on phones as well as laptops?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. All seven HTML apps work on mobile and desktop in Chrome, Edge, Safari, or Firefox. The CSV scrubber includes a browser UI and a Python CLI, and Chat Exporter is a Chrome MV3 extension."}},
+    {"@type": "Question", "name": "How do I pay and receive the files?", "acceptedAnswer": {"@type": "Answer", "text": "Checkout runs through Razorpay UPI and cards on Voompad (nikhilraj.voompad.com) with instant ZIP download right after payment."}}
   ]
 }
 </script>
 <style>
   :root {
-    --bg: #090c12;
-    --panel: #111622;
-    --panel2: #171e2f;
-    --line: #243048;
-    --text: #eef2f8;
-    --muted: #94a3b8;
-    --accent: #22d3ee;
-    --violet: #7c5cff;
-    --good: #22c55e;
+    --paper: #f7f6f2;
+    --sheet: #ffffff;
+    --tint: #f0f5f1;
+    --ink: #18181b;
+    --muted: #57534e;
+    --line: #e2dfd7;
+    --line-strong: #cfc9bc;
+    --accent: #14532d;
+    --accent-hover: #166534;
+    --accent-ink: #ffffff;
+    --ok: #14532d;
+    --ok-bg: #eef6f0;
+    --warn: #854d0e;
+    --warn-bg: #fef9ec;
+    --bad: #991b1b;
+    --bad-bg: #fef2f2;
+    --radius: 10px;
   }
+
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
   body {
-    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-    background: radial-gradient(1100px 560px at 18% -10%, rgba(124,92,255,.20), transparent 60%),
-                radial-gradient(900px 520px at 90% 5%, rgba(34,211,238,.12), transparent 55%),
-                var(--bg);
-    color: var(--text); line-height: 1.5;
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
   }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 30px 18px 80px; }
-  .pill {
-    display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px;
-    border-radius: 999px; font-size: 12px; font-weight: 700;
-    color: var(--good); background: rgba(34,197,94,.12); border: 1px solid rgba(34,197,94,.3);
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:hover { color: var(--accent-hover); }
+  img { max-width: 100%; display: block; }
+  button, input, select { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+  /* Navigation */
+  .topbar {
+    border-bottom: 1px solid var(--line);
+    background: var(--paper);
   }
-  h1 { font-size: clamp(30px, 5vw, 48px); line-height: 1.08; margin: 14px 0 12px; letter-spacing: -.03em; }
-  .lead { color: var(--muted); font-size: 17px; max-width: 680px; margin: 0 0 24px; }
-  .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 34px; }
+  .topbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 60px;
+    flex-wrap: wrap;
+    padding: 10px 0;
+  }
+  .brand {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .nav a {
+    font-size: 15px;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .nav a:hover { color: var(--ink); }
+
+  /* Opening */
+  .hero {
+    padding: 52px 0 36px;
+    max-width: 700px;
+  }
+  .hero h1 {
+    margin: 0 0 14px;
+    font-size: clamp(32px, 5vw, 48px);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    font-weight: 700;
+  }
+  .hero p {
+    margin: 0 0 24px;
+    font-size: 18px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+  }
   .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    padding: 11px 18px; border-radius: 11px; font-weight: 700; font-size: 14.5px;
-    text-decoration: none; cursor: pointer; border: 1px solid var(--line);
-    color: var(--text); background: var(--panel2); transition: .15s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 18px;
+    border-radius: 8px;
+    border: 1px solid var(--line-strong);
+    background: var(--sheet);
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.14s ease, border-color 0.14s ease;
   }
-  .btn:hover { border-color: var(--accent); }
-  .btn.primary {
-    background: linear-gradient(135deg, var(--violet), #4f46e5); border-color: transparent; color: #fff;
-    box-shadow: 0 10px 26px rgba(124,92,255,.32);
+  .btn:hover { background: #faf9f6; border-color: var(--ink); color: var(--ink); }
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
   }
-  .btn.cyan {
-    background: linear-gradient(135deg, #0891b2, #2563eb); border-color: transparent; color: #fff;
+  .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--accent-ink); }
+  .text-link { font-size: 15px; font-weight: 600; color: var(--ink); }
+
+  /* Sections */
+  section.block { padding: 36px 0; border-top: 1px solid var(--line); }
+  .section-head { margin-bottom: 20px; max-width: 660px; }
+  .section-head h2 {
+    margin: 0 0 6px;
+    font-size: clamp(22px, 3vw, 28px);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
   }
-  .bundle {
-    display: grid; grid-template-columns: 1.4fr 1fr; gap: 18px; align-items: center;
-    padding: 24px; border-radius: 18px; margin-bottom: 28px;
-    background: linear-gradient(135deg, rgba(22,20,46,.95), rgba(16,25,40,.95));
-    border: 1.5px solid rgba(124,92,255,.55);
+  .section-head p { margin: 0; font-size: 15.5px; color: var(--muted); }
+
+  /* Free calculators */
+  .calc-sheet {
+    background: var(--sheet);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px;
   }
-  @media (max-width: 760px) { .bundle { grid-template-columns: 1fr; } }
-  .strike { text-decoration: line-through; color: var(--muted); font-size: 16px; margin-right: 8px; }
-  .big-price { font-size: 38px; font-weight: 800; letter-spacing: -.03em; }
-  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 28px; }
-  @media (max-width: 680px) { .grid { grid-template-columns: 1fr; } }
-  .card {
-    background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
-    padding: 20px; display: flex; flex-direction: column; gap: 10px;
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-bottom: 16px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--line);
   }
-  .tag { font-size: 11.5px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .04em; }
-  .card h3 { margin: 0; font-size: 18px; }
-  .price-sm { font-size: 26px; font-weight: 800; }
-  ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 13.5px; flex: 1; }
-  li { margin-bottom: 6px; }
-  .test-badge {
-    font-size: 11.5px; font-weight: 700; color: #86efac;
-    background: rgba(34,197,94,.1); border: 1px solid rgba(34,197,94,.25);
-    padding: 4px 9px; border-radius: 8px; align-self: flex-start;
-  }
-  .preview-shot {
-    width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top center;
-    border-radius: 10px; border: 1px solid var(--line); background: #0b1120; cursor: zoom-in;
-    transition: transform .18s ease, border-color .18s ease;
-  }
-  .preview-shot:hover { transform: scale(1.015); border-color: var(--accent); }
-  .lightbox {
-    position: fixed; inset: 0; background: rgba(4, 7, 15, .90); backdrop-filter: blur(8px);
-    display: none; align-items: center; justify-content: center; padding: 18px; z-index: 200;
-  }
-  .lightbox.open { display: flex; }
-  .lightbox img { max-width: 96vw; max-height: 88vh; border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(0,0,0,.6); }
-  .lb-close {
-    position: fixed; top: 16px; right: 16px; width: 42px; height: 42px; border-radius: 999px;
-    border: 1px solid var(--line); background: var(--panel); color: var(--text); font-size: 22px; cursor: pointer;
-  }
-  @media (max-width: 680px) {
-    .wrap { padding: 18px 12px 64px; }
-    .bundle { padding: 18px; }
-    .btn { min-height: 44px; }
-  }
-  .roi-box {
-    background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px; margin-bottom: 24px;
-  }
-  .roi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 12px; }
-  input[type=range] { width: 100%; accent-color: var(--accent); }
-  .stat { background: var(--panel2); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
-  .stat .n { font-size: 24px; font-weight: 800; color: var(--accent); }
-  .stat .l { font-size: 12px; color: var(--muted); }
-  .toast {
-    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
-    background: #1e293b; border: 1px solid var(--accent); color: var(--text);
-    padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 600; display: none; z-index: 99;
-  }
-  .free-zone {
-    background: linear-gradient(135deg, rgba(16,28,44,.95), rgba(15,23,38,.95));
-    border: 1.5px solid rgba(34,211,238,.45); border-radius: 18px; padding: 22px; margin-bottom: 30px;
-  }
-  .free-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 16px; }
   .tab-btn {
-    padding: 8px 14px; border-radius: 10px; border: 1px solid var(--line);
-    background: var(--panel); color: var(--muted); font-weight: 700; font-size: 13px; cursor: pointer;
+    min-height: 40px;
+    padding: 8px 14px;
+    border-radius: 7px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--muted);
+    font-size: 14.5px;
+    font-weight: 600;
+    cursor: pointer;
   }
-  .tab-btn.active { background: rgba(34,211,238,.16); border-color: var(--accent); color: var(--text); }
-  .free-panel { display: none; }
-  .free-panel.active { display: block; }
-  .field-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 12px; }
-  .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+  .tab-btn:hover { color: var(--ink); border-color: var(--line-strong); }
+  .tab-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .field label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+  }
   .field input, .field select {
-    width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line);
-    background: #0b1120; color: var(--text); font-size: 14px; font-family: inherit;
+    width: 100%;
+    min-height: 44px;
+    padding: 9px 12px;
+    border-radius: 7px;
+    border: 1px solid var(--line-strong);
+    background: #fff;
+    color: var(--ink);
+    font-size: 15px;
   }
-  .free-out {
-    padding: 12px 14px; border-radius: 12px; background: #0b1120; border: 1px solid var(--line);
-    font-size: 13.5px; color: var(--text); line-height: 1.55;
+  .field input:focus, .field select:focus { border-color: var(--accent); outline: none; }
+  .hint {
+    margin-top: 5px;
+    font-size: 13px;
+    color: var(--muted);
   }
-  .ok-txt { color: #86efac; font-weight: 700; }
-  .warn-txt { color: #fde68a; font-weight: 700; }
-  .bad-txt { color: #fca5a5; font-weight: 700; }
-  .share-bar {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
-    margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line);
-    font-size: 12.5px; color: var(--muted);
+  .result-box {
+    padding: 14px 16px;
+    border-radius: 8px;
+    background: var(--tint);
+    border: 1px solid #d5e5d8;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .result-box.warn { background: var(--warn-bg); border-color: #f3dfb0; }
+  .result-box.bad { background: var(--bad-bg); border-color: #f3cccc; }
+  .result-note { margin-top: 12px; font-size: 14px; color: var(--muted); }
+  .status-ok { color: var(--ok); font-weight: 700; }
+  .status-warn { color: var(--warn); font-weight: 700; }
+  .status-bad { color: var(--bad); font-weight: 700; }
+
+  .quick-steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin: 0 0 18px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .quick-steps strong { color: var(--ink); }
+
+  .share-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+    color: var(--muted);
   }
   .share-btn {
-    display: inline-flex; align-items: center; gap: 5px;
-    padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: 700;
-    color: var(--text); background: var(--panel2); border: 1px solid var(--line);
-    text-decoration: none; cursor: pointer; font-family: inherit; transition: .15s;
+    min-height: 36px;
+    padding: 6px 12px;
+    border-radius: 7px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
   }
-  .share-btn:hover { border-color: var(--accent); color: var(--accent); }
-  .faq-box {
-    margin-top: 22px; padding: 20px; border-radius: 16px;
-    background: var(--panel); border: 1px solid var(--line);
+  .share-btn:hover { border-color: var(--ink); color: var(--ink); }
+
+  /* Demo video */
+  .video-frame {
+    background: var(--sheet);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 12px;
   }
-  .faq-box h3 { margin: 0 0 12px; font-size: 18px; }
-  .faq-box details {
-    border-top: 1px solid var(--line); padding: 11px 0;
+  .video-frame video {
+    width: 100%;
+    max-height: 520px;
+    display: block;
+    border-radius: 7px;
+    background: #111;
   }
-  .faq-box details:first-of-type { border-top: 0; padding-top: 2px; }
-  .faq-box summary {
-    cursor: pointer; font-weight: 600; font-size: 14px; color: var(--text);
-    list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  .video-caption {
+    margin: 10px 4px 2px;
+    font-size: 14px;
+    color: var(--muted);
   }
-  .faq-box summary::-webkit-details-marker { display: none; }
-  .faq-box summary::after { content: "+"; color: var(--accent); font-weight: 800; font-size: 17px; }
-  .faq-box details[open] summary::after { content: "−"; }
-  .faq-box p { margin: 8px 0 2px; font-size: 13.5px; color: var(--muted); line-height: 1.55; }
-  footer { text-align: center; color: var(--muted); font-size: 12.5px; margin-top: 26px; }
+
+  /* Product catalogue */
+  .tool-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  @media (max-width: 720px) { .tool-grid { grid-template-columns: 1fr; } }
+  .tool-card {
+    background: var(--sheet);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .tool-shot {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top center;
+    background: #10151d;
+    border-bottom: 1px solid var(--line);
+    cursor: zoom-in;
+  }
+  .tool-shot.contain { object-fit: contain; }
+  .tool-body {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+  }
+  .tool-meta {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .tool-body h3 {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+  .tool-desc {
+    margin: 0;
+    font-size: 14.5px;
+    color: var(--muted);
+    flex: 1;
+  }
+  .tool-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    margin-top: 4px;
+    flex-wrap: wrap;
+  }
+  .price {
+    font-size: 20px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+  .price span {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 400;
+    color: var(--muted);
+  }
+
+  /* Bundle row */
+  .bundle-box {
+    margin-top: 22px;
+    background: var(--sheet);
+    border: 1.5px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 24px;
+    display: grid;
+    grid-template-columns: 1.5fr auto;
+    gap: 20px;
+    align-items: center;
+  }
+  @media (max-width: 700px) { .bundle-box { grid-template-columns: 1fr; } }
+  .bundle-box h3 { margin: 0 0 6px; font-size: 22px; letter-spacing: -0.015em; }
+  .bundle-box p { margin: 0; color: var(--muted); font-size: 15px; }
+  .bundle-price { font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; margin-bottom: 10px; }
+  .bundle-price s { font-size: 16px; color: var(--muted); font-weight: 400; margin-right: 8px; }
+
+  /* Savings estimator */
+  .compare-box {
+    background: var(--sheet);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px;
+  }
+  .range-row { margin: 14px 0 18px; max-width: 420px; }
+  .range-row label { display: block; font-size: 14.5px; margin-bottom: 6px; color: var(--ink); }
+  .range-row input[type="range"] { width: 100%; accent-color: var(--accent); }
+  .ledger-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+  .ledger-val { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .ledger-lbl { font-size: 13.5px; color: var(--muted); }
+
+  /* FAQ */
+  .faq-list { border-top: 1px solid var(--line); }
+  .faq-list details { border-bottom: 1px solid var(--line); padding: 14px 0; }
+  .faq-list summary {
+    cursor: pointer;
+    list-style: none;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .faq-list summary::-webkit-details-marker { display: none; }
+  .faq-list summary::after { content: "+"; font-size: 20px; color: var(--muted); font-weight: 400; }
+  .faq-list details[open] summary::after { content: "−"; }
+  .faq-list p { margin: 10px 0 2px; color: var(--muted); font-size: 15px; max-width: 720px; }
+
+  footer {
+    padding: 28px 0 56px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 13.5px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  /* Lightbox & toast */
+  .lightbox {
+    position: fixed; inset: 0;
+    background: rgba(24, 24, 27, 0.88);
+    display: none; align-items: center; justify-content: center;
+    padding: 20px; z-index: 200;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 96vw; max-height: 88vh; border-radius: 8px; background: #fff; }
+  .lb-close {
+    position: fixed; top: 16px; right: 16px;
+    width: 44px; height: 44px; border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.3);
+    background: #18181b; color: #fff; font-size: 22px; cursor: pointer;
+  }
+  .toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: var(--ink); color: #fff;
+    padding: 10px 18px; border-radius: 8px;
+    font-size: 14px; font-weight: 600; display: none; z-index: 99;
+  }
+
+  @media (max-width: 600px) {
+    .hero { padding: 34px 0 26px; }
+    .calc-sheet, .bundle-box, .compare-box { padding: 16px; }
+    .nav { gap: 14px; }
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <span class="pill">&#9679; 100% Offline &bull; One-Time Payment &bull; Razorpay UPI Checkout</span>
-  <h1>Software that pays for itself on your very first run.</h1>
-  <p class="lead">Zero subscriptions. Zero cloud uploads. Zero macro warnings. Nine tested, local-first utilities for Indian CAs, SMBs, D2C sellers, freelancers, job seekers, families, and AI power users.</p>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#">Offline India Tools</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#free-tools">Free checks</a>
+      <a href="#demo">Demo</a>
+      <a href="#tools">All 9 tools</a>
+      <a href="#faq">Questions</a>
+    </nav>
+  </div>
+</header>
 
-  <div class="hero-cta">
-    <a class="btn primary" href="#bundle">Get All 9 Tools — ₹999 (Save ₹1,642)</a>
-    <a class="btn" href="#tools">Browse Individual Tools</a>
+<main class="wrap">
+  <div class="hero">
+    <h1>Simple offline tools for Indian tax, payroll, and accounts.</h1>
+    <p>Check GST numbers, payment deadlines, and hospital bills right in your browser. Nothing is uploaded, and there is no account or monthly fee.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#free-tools">Try free calculators</a>
+      <a class="text-link" href="#tools">Browse all 9 tools</a>
+    </div>
   </div>
 
-  <div class="free-zone" id="free-tools">
-    <div class="tag">Try Free Before You Buy &bull; Runs 100% in Your Browser</div>
-    <h2 style="margin:6px 0 4px;font-size:23px;">3 Free Instant India Calculators (Zero Uploads)</h2>
-    <p style="margin:0;color:var(--muted);font-size:13.5px;">Verify a GSTIN checksum, check a Section 43B(h) 45-day MSME deadline, or estimate room-rent proportionate claim deduction in seconds.</p>
-    <div class="free-tabs">
-      <button class="tab-btn active" type="button" data-tab="gstin">GSTIN Checksum</button>
-      <button class="tab-btn" type="button" data-tab="msme">MSME 45-Day 43B(h)</button>
-      <button class="tab-btn" type="button" data-tab="room">Room-Rent Loss Calc</button>
+  <section class="block" id="free-tools">
+    <div class="section-head">
+      <h2>Three free quick checks</h2>
+      <p>Pick a tab, type your numbers, and read the plain-English answer below. Everything runs locally on your phone or laptop.</p>
     </div>
 
-    <div class="free-panel active" id="panel-gstin">
-      <div class="field-row">
-        <div class="field">
-          <label for="fGstin">15-Character Indian GSTIN</label>
-          <input id="fGstin" type="text" maxlength="15" value="29AABCU9603R1ZJ" placeholder="e.g. 29AABCU9603R1ZJ" />
-        </div>
+    <div class="calc-sheet">
+      <div class="tabs" role="tablist" aria-label="Free calculators">
+        <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-tab="gstin">GSTIN validator</button>
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="msme">MSME 45-day check</button>
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="room">Room-rent deduction</button>
       </div>
-      <div class="free-out" id="outGstin"></div>
-      <div style="margin-top:10px;font-size:12.5px;color:var(--muted);">Need full GSTN GSTR-2B JSON vs Tally/Zoho reconciliation? <a style="color:var(--accent);" href="https://nikhilraj.voompad.com/offline-gstr-2b-vs-purchase-register-reconciler" target="_blank" rel="noopener">Get Offline GSTR-2B Reconciler (₹299) &rarr;</a></div>
-    </div>
 
-    <div class="free-panel" id="panel-msme">
-      <div class="field-row">
-        <div class="field">
-          <label for="fInvDate">Invoice / Delivery Date</label>
-          <input id="fInvDate" type="date" />
+      <div class="panel active" id="panel-gstin" role="tabpanel">
+        <div class="fields">
+          <div class="field">
+            <label for="fGstin">15-character GSTIN</label>
+            <input id="fGstin" type="text" maxlength="15" value="29AABCU9603R1ZJ" placeholder="29AABCU9603R1ZJ" autocomplete="off" />
+            <div class="hint">Example shown. Replace it with any supplier GSTIN to verify the state code and Mod-36 check digit.</div>
+          </div>
         </div>
-        <div class="field">
-          <label for="fTerms">Written Credit Agreement?</label>
-          <select id="fTerms">
-            <option value="45">Yes — written agreement (max 45 days)</option>
-            <option value="15">No written agreement (15 days)</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="fInvAmt">Invoice Amount (₹)</label>
-          <input id="fInvAmt" type="number" min="0" value="50000" />
-        </div>
+        <div class="result-box" id="outGstin"></div>
+        <p class="result-note">Matching a whole GSTR-2B file against Tally or Zoho? <a href="https://nikhilraj.voompad.com/offline-gstr-2b-vs-purchase-register-reconciler" target="_blank" rel="noopener">See Offline GSTR-2B Reconciler (₹299)</a></p>
       </div>
-      <div class="free-out" id="outMsme"></div>
-      <div style="margin-top:10px;font-size:12.5px;color:var(--muted);">Need GST invoices + real offline UPI QR + 1-click WhatsApp 43B(h) chasers? <a style="color:var(--accent);" href="https://nikhilraj.voompad.com/gst-invoice-offline-upi-qr-45-day-msme-chaser" target="_blank" rel="noopener">Get Invoice &amp; MSME Chaser (₹299) &rarr;</a></div>
-    </div>
 
-    <div class="free-panel" id="panel-room">
-      <div class="field-row">
-        <div class="field">
-          <label for="fCap">Policy Room-Rent Cap (₹/day)</label>
-          <input id="fCap" type="number" min="500" value="5000" />
+      <div class="panel" id="panel-msme" role="tabpanel">
+        <div class="fields">
+          <div class="field">
+            <label for="fInvDate">Invoice or delivery date</label>
+            <input id="fInvDate" type="date" />
+            <div class="hint">When the goods or service were accepted.</div>
+          </div>
+          <div class="field">
+            <label for="fTerms">Written credit terms?</label>
+            <select id="fTerms">
+              <option value="45">Yes — written agreement (up to 45 days)</option>
+              <option value="15">No written agreement (15 days)</option>
+            </select>
+            <div class="hint">Section 43B(h) cap for Micro and Small suppliers.</div>
+          </div>
+          <div class="field">
+            <label for="fInvAmt">Invoice amount (₹)</label>
+            <input id="fInvAmt" type="number" min="0" value="50000" />
+            <div class="hint">Example value shown. Enter your bill amount.</div>
+          </div>
         </div>
-        <div class="field">
-          <label for="fActual">Actual Room Taken (₹/day)</label>
-          <input id="fActual" type="number" min="500" value="10000" />
-        </div>
-        <div class="field">
-          <label for="fBill">Total Hospital Bill (₹)</label>
-          <input id="fBill" type="number" min="0" value="300000" />
-        </div>
+        <div class="result-box" id="outMsme"></div>
+        <p class="result-note">Want GST invoices, offline UPI QR codes, and WhatsApp reminder drafts? <a href="https://nikhilraj.voompad.com/gst-invoice-offline-upi-qr-45-day-msme-chaser" target="_blank" rel="noopener">See Invoice &amp; MSME Chaser (₹299)</a></p>
       </div>
-      <div class="free-out" id="outRoom"></div>
-      <div style="margin-top:10px;font-size:12.5px;color:var(--muted);">Want to scan your entire Indian health policy text for 12 hidden claim traps? <a style="color:var(--accent);" href="https://nikhilraj.voompad.com/offline-health-insurance-policy-red-flag-scanner-india" target="_blank" rel="noopener">Get Policy Red-Flag Scanner (₹199) &rarr;</a></div>
-    </div>
-    <div class="share-bar">
-      <span>Found these free tools useful? Share with a CA, founder, or friend:</span>
-      <a class="share-btn" href="https://wa.me/?text=Free%20100%25%20offline%20India%20calculators%20(GSTIN%20Mod-36%20validator%2C%20MSME%2043B(h)%2045-day%20checker%2C%20room-rent%20loss%20calc)%20%E2%80%94%20zero%20uploads%2C%20zero%20signup%3A%20https%3A%2F%2Fnikhilcoder6769.github.io%2Foffline-india-tools%2F" target="_blank" rel="noopener">WhatsApp</a>
-      <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fnikhilcoder6769.github.io%2Foffline-india-tools%2F" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="share-btn" href="https://twitter.com/intent/tweet?text=Free%20100%25%20offline%20India%20calculators%20(GSTIN%20Mod-36%20validator%2C%20MSME%2043B(h)%2045-day%20checker%2C%20room-rent%20loss%20calc)%20%E2%80%94%20zero%20uploads%2C%20zero%20signup%3A&url=https%3A%2F%2Fnikhilcoder6769.github.io%2Foffline-india-tools%2F" target="_blank" rel="noopener">Share on X</a>
-      <button class="share-btn" type="button" id="copyPageBtn">Copy Link</button>
-    </div>
-  </div>
 
-  <div class="bundle" id="bundle">
-    <div>
-      <div class="tag" style="color:#c4b5fd;">Best Value &bull; All-9-in-1 Offline Suite</div>
-      <h2 style="margin:6px 0 8px;font-size:26px;">Own all 9 utilities forever in one download</h2>
-      <p style="margin:0;color:var(--muted);font-size:14.5px;">Bank2Tally, GSTR-2B Reconciler, Payroll Studio, GST Invoice + UPI QR + 45d Chaser, Courier RTO Calc, ATS Resume X-Ray, Health Policy Red-Flag Scanner, CSV Excel Pipeline, and Multi-LLM Chat Exporter MV3.</p>
-    </div>
-    <div style="text-align:left;">
-      <div><span class="strike">₹2,641</span><span class="big-price">₹999</span></div>
-      <div style="font-size:12.5px;color:#86efac;margin-bottom:12px;">One-time INR via UPI &bull; Instant ZIP delivery</div>
-      <a class="btn primary" style="width:100%;" data-buy="bundle" href="#bundle">Buy Complete Suite (₹999)</a>
-    </div>
-  </div>
+      <div class="panel" id="panel-room" role="tabpanel">
+        <div class="fields">
+          <div class="field">
+            <label for="fCap">Policy room limit (₹/day)</label>
+            <input id="fCap" type="number" min="500" value="5000" />
+            <div class="hint">From your health insurance schedule.</div>
+          </div>
+          <div class="field">
+            <label for="fActual">Room taken (₹/day)</label>
+            <input id="fActual" type="number" min="500" value="10000" />
+            <div class="hint">Per-day room charge at the hospital.</div>
+          </div>
+          <div class="field">
+            <label for="fBill">Total hospital bill (₹)</label>
+            <input id="fBill" type="number" min="0" value="300000" />
+            <div class="hint">Used to illustrate proportionate deduction.</div>
+          </div>
+        </div>
+        <div class="result-box" id="outRoom"></div>
+        <p class="result-note">Want to check a full policy text for 12 common claim traps? <a href="https://nikhilraj.voompad.com/offline-health-insurance-policy-red-flag-scanner-india" target="_blank" rel="noopener">See Health Policy Scanner (₹199)</a></p>
+      </div>
 
-<section style="margin:24px 0 32px;padding:18px;border:1px solid rgba(56,189,248,.28);border-radius:16px;background:rgba(15,23,42,.72);">
-  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
-    <strong style="font-size:16px;color:#f1f5f9;">30-Second Product Walkthrough</strong>
-    <span style="font-size:12px;color:#34d399;border:1px solid rgba(52,211,153,.35);padding:3px 10px;border-radius:999px;">HD 720p &bull; 1.6 MB</span>
-  </div>
-  <video controls playsinline preload="metadata" poster="previews/launch-poster.png" style="width:100%;max-height:480px;border-radius:12px;background:#090e1c;display:block;">
-    <source src="demo-offline-india-suite.mp4" type="video/mp4" />
-    Your browser does not support embedded video. <a href="demo-offline-india-suite.mp4">Download demo-offline-india-suite.mp4</a>.
-  </video>
-</section>
-
-  <div class="grid" id="tools">
-    <div class="card">
-      <div class="tag">Business &amp; Finance</div>
-      <h3>Bank2Tally Statement Parser</h3>
-      <img class="preview-shot" src="previews/bank2tally.jpg" alt="Bank2Tally UI preview" loading="lazy" />
-      <div class="price-sm">₹499</div>
-      <ul>
-        <li>HDFC, ICICI, SBI, Axis &amp; Kotak PDF text / CSV</li>
-        <li>Stitches wrapped multi-line narrations</li>
-        <li>Mathematical running-balance tamper check</li>
-        <li>Exports Excel-safe CSV + TallyPrime XML vouchers</li>
-      </ul>
-      <div class="test-badge">&#10003; Unit + E2E Tests Passed</div>
-      <a class="btn cyan" data-buy="bank2tally" href="#tools">Get Bank2Tally (₹499)</a>
+      <div class="share-row">
+        <span>Share these free checks:</span>
+        <a class="share-btn" href="https://wa.me/?text=Free%20offline%20India%20calculators%20(GSTIN%20checker%2C%20MSME%2045-day%20date%2C%20room-rent%20deduction)%20%E2%80%94%20no%20uploads%2C%20no%20signup%3A%20https%3A%2F%2Fnikhilcoder6769.github.io%2Foffline-india-tools%2F" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fnikhilcoder6769.github.io%2Foffline-india-tools%2F" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="share-btn" href="https://twitter.com/intent/tweet?text=Free%20offline%20India%20calculators%20(GSTIN%20checker%2C%20MSME%2045-day%20date%2C%20room-rent%20deduction)%20%E2%80%94%20no%20uploads%2C%20no%20signup%3A&url=https%3A%2F%2Fnikhilcoder6769.github.io%2Foffline-india-tools%2F" target="_blank" rel="noopener">Post on X</a>
+        <button class="share-btn" type="button" id="copyPageBtn">Copy link</button>
+      </div>
     </div>
-
-    <div class="card">
-      <div class="tag">GST Compliance</div>
-      <h3>GSTR-2B vs Books Reconciler</h3>
-      <img class="preview-shot" src="previews/gst-recon.jpg" alt="GSTR-2B Reconciler UI preview" loading="lazy" />
-      <div class="price-sm">₹299</div>
-      <ul>
-        <li>Native GSTN GSTR-2B JSON + Tally/Zoho CSV</li>
-        <li>Smart match (<code>INV/0042/26-27</code> == <code>INV-42</code>)</li>
-        <li>Mod-36 GSTIN checksum &amp; multi-rate grouping</li>
-        <li>1-click WhatsApp vendor follow-up messages</li>
-      </ul>
-      <div class="test-badge">&#10003; Unit + E2E Tests Passed</div>
-      <a class="btn cyan" data-buy="gstRecon" href="#tools">Get GST Reconciler (₹299)</a>
-    </div>
-
-    <div class="card">
-      <div class="tag">Automation &amp; Data</div>
-      <h3>CSV Scrubber &amp; Excel Pipeline</h3>
-      <img class="preview-shot" src="previews/csv-scrubber.jpg" alt="CSV &amp; JSON Data Scrubber UI preview" loading="lazy" />
-      <div class="price-sm">₹249</div>
-      <ul>
-        <li>Browser UI (<code>csv-scrubber.html</code>) + Python CLI</li>
-        <li>Styled 3-tab <code>.xlsx</code> (Clean, Dupes, Summary)</li>
-        <li><code>+91</code> phone, email, date, <code>₹</code> &amp; GSTIN checks</li>
-        <li>Starts clean with Import buttons (+ CSV template)</li>
-      </ul>
-      <div class="test-badge">&#10003; 9/9 Python + 5/5 UI Tests Passed</div>
-      <a class="btn cyan" data-buy="csvScrub" href="#tools">Get CSV Scrubber (₹249)</a>
-    </div>
-
-    <div class="card">
-      <div class="tag">AI Productivity &bull; MV3</div>
-      <h3>Multi-LLM Chat Exporter</h3>
-      <img class="preview-shot" src="previews/chat-exporter.jpg" alt="Multi-LLM Chat Exporter MV3 popup UI preview" loading="lazy" style="object-fit:contain;background:#0b1120;" />
-      <div class="price-sm">₹199</div>
-      <ul>
-        <li>ChatGPT, Claude &amp; Gemini (100% local MV3)</li>
-        <li>Obsidian Markdown + YAML frontmatter</li>
-        <li>Print-ready HTML/PDF (intact code &amp; tables)</li>
-        <li>Structured JSON, zero remote permissions</li>
-      </ul>
-      <div class="test-badge">&#10003; 17/17 Node Tests Passed</div>
-      <a class="btn cyan" data-buy="chatExporter" href="#tools">Get Chat Exporter (₹199)</a>
-    </div>
-
-    <div class="card">
-      <div class="tag">SMB Payroll &bull; Fix My Itch #105</div>
-      <h3>Micro-Team Payroll &amp; PDF Payslips</h3>
-      <img class="preview-shot" src="previews/payroll-studio.jpg" alt="Payroll Studio UI preview" loading="lazy" />
-      <div class="price-sm">₹399</div>
-      <ul>
-        <li>Built for Indian teams of 1–15 staff (offline HTML)</li>
-        <li>LOP, Paid Leave, OT, Bonus &amp; Advance math</li>
-        <li>Optional PF (₹1,800 cap), ESI, PT &amp; TDS toggles</li>
-        <li>Batch A4 PDF payslips + Excel-ready CSV</li>
-      </ul>
-      <div class="test-badge">&#10003; 8/8 Node Tests Passed</div>
-      <a class="btn cyan" data-buy="payrollStudio" href="#tools">Get Payroll Studio (₹399)</a>
-    </div>
-
-    <div class="card">
-      <div class="tag">MSME Billing &bull; Fix My Itch #9</div>
-      <h3>GST Invoice, UPI QR &amp; 45d Chaser</h3>
-      <img class="preview-shot" src="previews/invoice-chaser.jpg" alt="GST Invoice & UPI QR UI preview" loading="lazy" />
-      <div class="price-sm">₹299</div>
-      <ul>
-        <li>Auto CGST+SGST vs IGST (38 states) + Non-GST</li>
-        <li>Real offline ISO/IEC 18004 pure-JS UPI QR code</li>
-        <li>Section 43B(h) 45-day aging alerts &amp; tracking</li>
-        <li>1-click WhatsApp Polite / Firm / 43B(h) copy</li>
-      </ul>
-      <div class="test-badge">&#10003; 8/8 Tests + QR Round-Trip OK</div>
-      <a class="btn cyan" data-buy="invoiceChaser" href="#tools">Get Invoice Chaser (₹299)</a>
-    </div>
-
-    <div class="card">
-      <div class="tag">D2C Logistics &bull; Fix My Itch #131</div>
-      <h3>Courier Rate-Card &amp; RTO Calc</h3>
-      <img class="preview-shot" src="previews/rto-calc.jpg" alt="Courier RTO Calculator UI preview" loading="lazy" />
-      <div class="price-sm">₹299</div>
-      <ul>
-        <li>Dead vs Volumetric weight slabs (Zones A–E)</li>
-        <li>COD fees, RTO multiplier &amp; 18% GST freight</li>
-        <li>Expected net profit &amp; break-even RTO %</li>
-        <li>Batch Orders CSV cheapest-carrier rank</li>
-      </ul>
-      <div class="test-badge">&#10003; 5/5 Node Tests Passed</div>
-      <a class="btn cyan" data-buy="rtoCalc" href="#tools">Get Courier RTO Calc (₹299)</a>
-    </div>
-
-    <div class="card">
-      <div class="tag">Career &amp; Jobs &bull; Fix My Itch #46</div>
-      <h3>ATS Resume X-Ray &amp; Matcher</h3>
-      <img class="preview-shot" src="previews/ats-xray.jpg" alt="ATS Resume X-Ray UI preview" loading="lazy" />
-      <div class="price-sm">₹199</div>
-      <ul>
-        <li>True PDF reading-order paste check (0 uploads)</li>
-        <li>Multi-word skills (Next.js, CI/CD, SQL, Tally)</li>
-        <li>Flags Canva/pipe traps &amp; unquantified bullets</li>
-        <li>1-click downloadable Markdown audit report</li>
-      </ul>
-      <div class="test-badge">&#10003; 4/4 Node Tests Passed</div>
-      <a class="btn cyan" data-buy="atsXray" href="#tools">Get ATS Resume X-Ray (₹199)</a>
-    </div>
-
-    <div class="card" style="grid-column: 1 / -1;">
-      <div class="tag">Personal Finance &bull; Fix My Itch #50</div>
-      <h3>Health Insurance Policy Red-Flag Scanner</h3>
-      <img class="preview-shot" src="previews/policy-scanner.jpg" alt="Health Policy Scanner UI preview" loading="lazy" />
-      <div class="price-sm">₹199</div>
-      <ul>
-        <li>12 Indian claim-trap rules (Room-Rent Cap, Proportionate Deduction, Co-Pay, Disease Sub-Limits, Consumables, PED)</li>
-        <li>Interactive Room-Rent Proportionate Deduction ₹ Loss Simulator + printable Agent Q&amp;A checklist</li>
-      </ul>
-      <div class="test-badge">&#10003; 3/3 Node Tests Passed</div>
-      <a class="btn cyan" style="align-self:flex-start;" data-buy="policyScanner" href="#tools">Get Policy Scanner (₹199)</a>
-    </div>
-  </div>
-
-  <div class="roi-box">
-    <h3 style="margin:0 0 4px;">Quick ROI Calculator vs. Subscriptions</h3>
-    <p style="margin:0;color:var(--muted);font-size:13.5px;">Estimate what you save switching from typical ₹999–₹5,999/yr SaaS accounting/utility subscriptions:</p>
-    <div style="margin-top:14px;">
-      <label style="font-size:13px;color:var(--muted);">Clients / Accounts managed per month: <strong id="cVal" style="color:var(--text);">5</strong></label>
-      <input type="range" id="clients" min="1" max="30" value="5" />
-    </div>
-    <div class="roi-grid">
-      <div class="stat"><div class="n" id="hrsSaved">15 hrs/mo</div><div class="l">Manual cleanup &amp; matching saved</div></div>
-      <div class="stat"><div class="n" id="yrSaved">₹5,000/yr</div><div class="l">Typical SaaS fee avoided vs. ₹999 once</div></div>
-      <div class="stat"><div class="n">100%</div><div class="l">Private — zero bytes leave your laptop</div></div>
-    </div>
-  </div>
-
-  <section class="faq-box" id="faq">
-    <h3>Frequently Asked Questions</h3>
-    <details>
-      <summary>Does any bank statement, GST JSON, or policy file leave my device?</summary>
-      <p>No. Every free calculator and paid single-file HTML app runs 100% locally in your browser — zero cloud uploads, zero logins, zero tracking, even with Wi-Fi turned off.</p>
-    </details>
-    <details>
-      <summary>Is this a monthly subscription?</summary>
-      <p>Never. The 3 calculators above are free forever. Each full offline utility is a one-time INR payment (₹199–₹499), or ₹999 for all 9 tools in one ZIP bundle.</p>
-    </details>
-    <details>
-      <summary>Does it work on mobile phones and Windows / Mac laptops?</summary>
-      <p>Yes. All 7 HTML apps have responsive mobile and desktop layouts and run in Chrome, Edge, Safari, or Firefox. The CSV scrubber is a Python CLI and Multi-LLM Chat Exporter is a Chrome MV3 extension.</p>
-    </details>
-    <details>
-      <summary>How do I pay and get my download?</summary>
-      <p>Checkout uses Razorpay UPI/cards on Voompad (nikhilraj.voompad.com) with instant ZIP download right after payment.</p>
-    </details>
   </section>
 
-  <footer>&copy; 2026 Nikhil Raj &bull; Offline Automation Suite &bull; Checkout powered by Razorpay UPI on Voompad</footer>
-</div>
+  <section class="block" id="demo">
+    <div class="section-head">
+      <h2>30-second tour</h2>
+      <p>A quick look at the actual screens inside all nine offline tools. Tap any screenshot below to zoom in.</p>
+    </div>
+    <div class="video-frame">
+      <video controls playsinline preload="metadata" poster="previews/launch-poster.png">
+        <source src="demo-offline-india-suite.mp4" type="video/mp4" />
+        Your browser cannot play inline video. <a href="demo-offline-india-suite.mp4">Download the MP4 walkthrough (1.6 MB)</a>.
+      </video>
+      <p class="video-caption">720p MP4 (1.6 MB). Shows the real screens from the suite; every HTML app opens empty with an Import button for your own files.</p>
+    </div>
+  </section>
+
+  <section class="block" id="tools">
+    <div class="section-head">
+      <h2>Nine one-time offline tools</h2>
+      <p>Buy only what you need, or download all nine together. Pay once via Razorpay UPI on Voompad and keep the files forever.</p>
+    </div>
+
+    <div class="tool-grid">
+      <article class="tool-card">
+        <img class="tool-shot preview-shot" src="previews/bank2tally.jpg" alt="Bank2Tally Statement Parser screen showing bank rows and Tally XML export" loading="lazy" />
+        <div class="tool-body">
+          <div class="tool-meta">Accounting &middot; Single HTML file</div>
+          <h3>Bank2Tally Statement Parser</h3>
+          <p class="tool-desc">Paste HDFC, ICICI, SBI, Axis, or Kotak text or import CSV. Checks running balances and exports clean CSV plus TallyPrime XML vouchers.</p>
+          <div class="tool-foot">
+            <div class="price">₹499<span>Once</span></div>
+            <a class="btn" data-buy="bank2tally" href="#tools">Buy Bank2Tally</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="tool-card">
+        <img class="tool-shot preview-shot" src="previews/gst-recon.jpg" alt="GSTR-2B Reconciler screen comparing invoices and ITC mismatches" loading="lazy" />
+        <div class="tool-body">
+          <div class="tool-meta">GST &middot; Single HTML file</div>
+          <h3>GSTR-2B Purchase Reconciler</h3>
+          <p class="tool-desc">Compare GSTN GSTR-2B JSON against Tally or Zoho CSV exports. Validates GSTINs, groups multi-rate lines, and drafts WhatsApp follow-ups.</p>
+          <div class="tool-foot">
+            <div class="price">₹299<span>Once</span></div>
+            <a class="btn" data-buy="gstRecon" href="#tools">Buy Reconciler</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="tool-card">
+        <img class="tool-shot preview-shot" src="previews/payroll-studio.jpg" alt="Micro-Team Payroll Studio screen showing salary slips and deductions" loading="lazy" />
+        <div class="tool-body">
+          <div class="tool-meta">Payroll &middot; Single HTML file</div>
+          <h3>Micro-Team Payroll &amp; Payslips</h3>
+          <p class="tool-desc">Calculate PF, ESI, PT, and TDS with attendance and advances. Import staff CSVs and print clean A4 PDF payslips for teams of 1 to 25.</p>
+          <div class="tool-foot">
+            <div class="price">₹399<span>Once</span></div>
+            <a class="btn" data-buy="payrollStudio" href="#tools">Buy Payroll Studio</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="tool-card">
+        <img class="tool-shot preview-shot" src="previews/invoice-chaser.jpg" alt="GST Invoice screen with offline UPI QR code and MSME due tracker" loading="lazy" />
+        <div class="tool-body">
+          <div class="tool-meta">Invoicing &middot; Single HTML file</div>
+          <h3>GST Invoice, UPI QR &amp; 45-Day Chaser</h3>
+          <p class="tool-desc">Create GST invoices with a real offline ISO-18004 UPI QR code, track Section 43B(h) overdue dates, and copy ready payment reminders.</p>
+          <div class="tool-foot">
+            <div class="price">₹299<span>Once</span></div>
+            <a class="btn" data-buy="invoiceChaser" href="#tools">Buy Invoice Tool</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="tool-card">
+        <img class="tool-shot preview-shot" src="previews/csv-scrubber.jpg" alt="CSV Data Scrubber browser screen showing cleaned rows and duplicates" loading="lazy" />
+        <div class="tool-body">
+          <div class="tool-meta">Spreadsheets &middot; Browser UI + Python CLI</div>
+          <h3>CSV Scrubber &amp; Excel Pipeline</h3>
+          <p class="tool-desc">Clean messy +91 phone numbers, dates, rupees, GSTINs, and duplicate rows into a styled 3-tab Excel workbook (Clean, Dupes, Summary).</p>
+          <div class="tool-foot">
+            <div class="price">₹249<span>Once</span></div>
+            <a class="btn" data-buy="csvScrub" href="#tools">Buy CSV Scrubber</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="tool-card">
+        <img class="tool-shot preview-shot" src="previews/rto-calc.jpg" alt="Courier Rate-Card Comparator showing RTO margin impact" loading="lazy" />
+        <div class="tool-body">
+          <div class="tool-meta">D2C Shipping &middot; Single HTML file</div>
+          <h3>Courier &amp; RTO Margin Calculator</h3>
+          <p class="tool-desc">Compare courier slabs across dead and volumetric weight, COD charges, RTO return costs, and 18% GST before dispatching orders.</p>
+          <div class="tool-foot">
+            <div class="price">₹299<span>Once</span></div>
+            <a class="btn" data-buy="rtoCalc" href="#tools">Buy RTO Calc</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="tool-card">
+        <img class="tool-shot preview-shot" src="previews/ats-xray.jpg" alt="ATS Resume X-Ray screen highlighting missing keywords" loading="lazy" />
+        <div class="tool-body">
+          <div class="tool-meta">Job Search &middot; Single HTML file</div>
+          <h3>ATS Resume X-Ray</h3>
+          <p class="tool-desc">Check your resume text against a job description offline. Spots missing keywords, table/Canva formatting traps, and weak bullet metrics.</p>
+          <div class="tool-foot">
+            <div class="price">₹199<span>Once</span></div>
+            <a class="btn" data-buy="atsXray" href="#tools">Buy Resume X-Ray</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="tool-card">
+        <img class="tool-shot preview-shot" src="previews/policy-scanner.jpg" alt="Health Policy Red-Flag Scanner listing claim clauses" loading="lazy" />
+        <div class="tool-body">
+          <div class="tool-meta">Insurance &middot; Single HTML file</div>
+          <h3>Health Policy Red-Flag Scanner</h3>
+          <p class="tool-desc">Paste your Indian policy wording to check 12 common claim traps (room-rent cap, co-pay, sub-limits, waiting periods) and print agent questions.</p>
+          <div class="tool-foot">
+            <div class="price">₹199<span>Once</span></div>
+            <a class="btn" data-buy="policyScanner" href="#tools">Buy Policy Scanner</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="tool-card">
+        <img class="tool-shot contain preview-shot" src="previews/chat-exporter.jpg" alt="Multi-LLM Chat Exporter Chrome extension popup" loading="lazy" />
+        <div class="tool-body">
+          <div class="tool-meta">Browser Extension &middot; Chrome MV3</div>
+          <h3>Multi-LLM Chat Exporter</h3>
+          <p class="tool-desc">Save ChatGPT, Claude, and Gemini threads as Obsidian Markdown, print-ready HTML/PDF, or structured JSON without external servers.</p>
+          <div class="tool-foot">
+            <div class="price">₹199<span>Once</span></div>
+            <a class="btn" data-buy="chatExporter" href="#tools">Buy Chat Exporter</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="bundle-box" id="bundle">
+      <div>
+        <h3>All nine tools together</h3>
+        <p>One ZIP file with every HTML app, the Python CSV pipeline, the Chrome extension, and test scripts. No renewal fees.</p>
+      </div>
+      <div>
+        <div class="bundle-price"><s>₹2,641</s>₹999</div>
+        <a class="btn btn-primary" data-buy="bundle" href="#bundle">Buy full suite (₹999)</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="savings">
+    <div class="section-head">
+      <h2>Rough time and cost check</h2>
+      <p>Move the slider to estimate what a small firm or freelancer pays per year for comparable online subscriptions versus buying once.</p>
+    </div>
+    <div class="compare-box">
+      <div class="range-row">
+        <label for="clients">Accounts or clients handled each month: <strong id="cVal">5</strong></label>
+        <input type="range" id="clients" min="1" max="30" value="5" />
+      </div>
+      <div class="ledger-row">
+        <div>
+          <div class="ledger-val" id="hrsSaved">15 hrs/mo</div>
+          <div class="ledger-lbl">Illustrative manual sorting saved</div>
+        </div>
+        <div>
+          <div class="ledger-val" id="yrSaved">₹5,000/yr</div>
+          <div class="ledger-lbl">Estimated SaaS spend minus ₹999 once</div>
+        </div>
+        <div>
+          <div class="ledger-val">0 bytes</div>
+          <div class="ledger-lbl">Uploaded to external servers</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="faq">
+    <div class="section-head">
+      <h2>Common questions</h2>
+    </div>
+    <div class="faq-list">
+      <details>
+        <summary>Do any of my files get uploaded?</summary>
+        <p>No. Every free calculator and paid single-file HTML tool runs locally inside your browser, even with Wi-Fi turned off. There are no accounts or analytics trackers inside the downloaded tools.</p>
+      </details>
+      <details>
+        <summary>Do the tools start with fake demo data?</summary>
+        <p>No. Each paid HTML app opens clean and empty with clear Import buttons and CSV templates so you never mix sample rows with real client files.</p>
+      </details>
+      <details>
+        <summary>Is there a monthly subscription?</summary>
+        <p>No. The three quick checks at the top are free. Paid tools are one-time INR payments (₹199–₹499 each, or ₹999 for all nine).</p>
+      </details>
+      <details>
+        <summary>How do I pay and download?</summary>
+        <p>Checkout uses Razorpay UPI, cards, or netbanking on Voompad (nikhilraj.voompad.com). You get the ZIP download right after payment and by email.</p>
+      </details>
+    </div>
+  </section>
+
+  <footer>
+    <span>&copy; 2026 Nikhil Raj &middot; Checkout on Voompad (Razorpay UPI)</span>
+    <span>Built with AI assistance and verified with automated unit tests.</span>
+  </footer>
+</main>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-label="Screenshot preview">
   <button class="lb-close" type="button" id="lbClose" aria-label="Close preview">&times;</button>
   <img id="lbImg" src="" alt="" />
 </div>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-// === 10 PM CONFIG: Paste your live Voompad product URLs here ===
 const PAY_LINKS = {
   bundle: "https://nikhilraj.voompad.com/all-9-in-1-offline-utility-suite-bundle-save-1642",
   bank2tally: "https://nikhilraj.voompad.com/bank2tally-offline-indian-bank-statement-parser-csv-tally-xml",
@@ -504,6 +819,7 @@ const STATES = {
   "36":"Telangana","37":"Andhra Pradesh","38":"Ladakh"
 };
 const C36 = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
 function gstinCheckChar(s14) {
   let factor = 2, sum = 0;
   for (let i = s14.length - 1; i >= 0; i--) {
@@ -514,33 +830,40 @@ function gstinCheckChar(s14) {
     add = Math.floor(add / 36) + (add % 36);
     sum += add;
   }
-  const rem = sum % 36;
-  return C36[(36 - rem) % 36];
+  return C36[(36 - (sum % 36)) % 36];
 }
+
 function checkGstin() {
   const raw = (document.getElementById("fGstin").value || "").toUpperCase().trim();
   const out = document.getElementById("outGstin");
-  if (!raw) { out.textContent = "Enter a 15-character GSTIN to validate state code, PAN format, and Mod-36 checksum."; return; }
+  out.className = "result-box";
+  if (!raw) {
+    out.textContent = "Enter a 15-character GSTIN to check its state code, PAN format, and check digit.";
+    return;
+  }
   if (!/^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$/.test(raw)) {
-    out.innerHTML = "<span class='bad-txt'>Invalid structure</span> — expected 15 chars (2-digit state + 10-char PAN + entity + Z + check digit).";
+    out.classList.add("bad");
+    out.innerHTML = "<span class='status-bad'>Format looks wrong.</span> A GSTIN has 15 characters: 2-digit state code, 10-character PAN, entity number, letter Z, and 1 check digit.";
     return;
   }
   const st = STATES[raw.slice(0, 2)];
   const exp = gstinCheckChar(raw.slice(0, 14));
-  const ok = exp === raw[14];
   const stateTxt = st ? st + " (" + raw.slice(0, 2) + ")" : "Unknown state code " + raw.slice(0, 2);
-  if (ok && st) {
-    out.innerHTML = "<span class='ok-txt'>VALID Mod-36 GSTIN</span> &bull; State: <strong>" + stateTxt + "</strong> &bull; PAN: <strong>" + raw.slice(2, 12) + "</strong> &bull; Check digit: <strong>" + raw[14] + "</strong>";
+  if (exp === raw[14] && st) {
+    out.innerHTML = "<span class='status-ok'>Valid GSTIN.</span> State: <strong>" + stateTxt + "</strong> &middot; PAN: <strong>" + raw.slice(2, 12) + "</strong> &middot; Check digit <strong>" + raw[14] + "</strong> matches.";
   } else {
-    out.innerHTML = "<span class='bad-txt'>CHECKSUM MISMATCH</span> &bull; Got <strong>" + raw[14] + "</strong>, expected <strong>" + exp + "</strong> &bull; State: " + stateTxt;
+    out.classList.add("bad");
+    out.innerHTML = "<span class='status-bad'>Check digit mismatch.</span> You entered <strong>" + raw[14] + "</strong>, expected <strong>" + exp + "</strong> (" + stateTxt + "). Double-check for a typo in the invoice.";
   }
 }
+
 function checkMsme() {
   const dStr = document.getElementById("fInvDate").value;
   const days = Number(document.getElementById("fTerms").value);
   const amt = Number(document.getElementById("fInvAmt").value) || 0;
   const out = document.getElementById("outMsme");
-  if (!dStr) { out.textContent = "Pick an invoice date."; return; }
+  out.className = "result-box";
+  if (!dStr) { out.textContent = "Choose an invoice or delivery date above."; return; }
   const inv = new Date(dStr + "T00:00:00");
   const due = new Date(inv.getTime() + days * 86400000);
   const today = new Date(); today.setHours(0, 0, 0, 0);
@@ -548,36 +871,46 @@ function checkMsme() {
   const dueTxt = due.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
   const estTax = Math.round(amt * 0.30);
   if (diff < 0) {
-    out.innerHTML = "<span class='bad-txt'>OVERDUE by " + Math.abs(diff) + " day(s)</span> (due " + dueTxt + "). At 30% bracket, unpaid Micro/Small MSME expense of <strong>₹" + amt.toLocaleString("en-IN") + "</strong> risks ~<strong>₹" + estTax.toLocaleString("en-IN") + "</strong> Section 43B(h) tax disallowance if unpaid at FY close.";
+    out.classList.add("bad");
+    out.innerHTML = "<span class='status-bad'>Overdue by " + Math.abs(diff) + " day(s).</span> Due date was <strong>" + dueTxt + "</strong>. At a 30% tax bracket, an unpaid ₹" + amt.toLocaleString("en-IN") + " Micro/Small bill could disallow ~<strong>₹" + estTax.toLocaleString("en-IN") + "</strong> under Section 43B(h) if unpaid at year-end.";
   } else {
-    out.innerHTML = "<span class='ok-txt'>" + diff + " day(s) remaining</span> — statutory 43B(h) due date is <strong>" + dueTxt + "</strong> (" + days + "-day limit). Confirm supplier Udyam Micro/Small status with your CA.";
+    out.innerHTML = "<span class='status-ok'>" + diff + " day(s) left.</span> Statutory due date is <strong>" + dueTxt + "</strong> (" + days + "-day rule). Confirm the supplier's Udyam Micro/Small registration with your CA.";
   }
 }
+
 function checkRoom() {
   const cap = Number(document.getElementById("fCap").value) || 1;
   const act = Number(document.getElementById("fActual").value) || 1;
   const bill = Number(document.getElementById("fBill").value) || 0;
   const out = document.getElementById("outRoom");
+  out.className = "result-box";
   if (act <= cap) {
-    out.innerHTML = "<span class='ok-txt'>No proportionate deduction</span> — actual room (₹" + act.toLocaleString("en-IN") + "/day) is within your policy cap (₹" + cap.toLocaleString("en-IN") + "/day).";
+    out.innerHTML = "<span class='status-ok'>Within your room limit.</span> A room at ₹" + act.toLocaleString("en-IN") + "/day fits inside your ₹" + cap.toLocaleString("en-IN") + "/day cap, so proportionate deduction should not apply.";
     return;
   }
   const ratio = cap / act;
   const payable = Math.round(bill * ratio);
   const loss = bill - payable;
-  out.innerHTML = "<span class='warn-txt'>Proportionate ratio: " + Math.round(ratio * 100) + "%</span> — insurer may cut linked hospital charges proportionally: approx. <strong>₹" + payable.toLocaleString("en-IN") + "</strong> eligible vs. <span class='bad-txt'>₹" + loss.toLocaleString("en-IN") + " out-of-pocket</span> (illustration; check exact policy wording for non-linked items).";
+  out.classList.add("warn");
+  out.innerHTML = "<span class='status-warn'>Estimated payout share: " + Math.round(ratio * 100) + "%.</span> On a ₹" + bill.toLocaleString("en-IN") + " bill, the insurer may approve roughly <strong>₹" + payable.toLocaleString("en-IN") + "</strong> and leave <span class='status-bad'>₹" + loss.toLocaleString("en-IN") + " to pay yourself</span>. Illustration only; check which charges your policy links to room rent.";
 }
+
 document.querySelectorAll(".tab-btn").forEach(btn => {
   btn.addEventListener("click", () => {
-    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-    document.querySelectorAll(".free-panel").forEach(p => p.classList.remove("active"));
+    document.querySelectorAll(".tab-btn").forEach(b => {
+      b.classList.remove("active");
+      b.setAttribute("aria-selected", "false");
+    });
+    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
     btn.classList.add("active");
+    btn.setAttribute("aria-selected", "true");
     document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
   });
 });
+
 const defD = new Date(Date.now() - 50 * 86400000);
 document.getElementById("fInvDate").value = defD.toISOString().slice(0, 10);
-["fGstin"].forEach(id => document.getElementById(id).addEventListener("input", checkGstin));
+document.getElementById("fGstin").addEventListener("input", checkGstin);
 ["fInvDate", "fTerms", "fInvAmt"].forEach(id => document.getElementById(id).addEventListener("input", checkMsme));
 ["fCap", "fActual", "fBill"].forEach(id => document.getElementById(id).addEventListener("input", checkRoom));
 checkGstin(); checkMsme(); checkRoom();
@@ -600,7 +933,7 @@ document.querySelectorAll("[data-buy]").forEach(btn => {
   } else {
     btn.addEventListener("click", e => {
       e.preventDefault();
-      showToast("Add your live Voompad URL for '" + key + "' inside PAY_LINKS in index.html!");
+      showToast("Link missing for " + key);
     });
   }
 });
@@ -623,23 +956,29 @@ function updateROI() {
 slider.addEventListener("input", updateROI);
 updateROI();
 
-  const copyBtn = document.getElementById('copyPageBtn');
-  if (copyBtn) {
-    copyBtn.addEventListener('click', () => {
-      const url = 'https://nikhilcoder6769.github.io/offline-india-tools/';
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(() => {
-          copyBtn.textContent = 'Copied!';
-          setTimeout(() => copyBtn.textContent = 'Copy Link', 1800);
-        }).catch(() => {});
-      } else {
-        const ta = document.createElement('textarea');
-        ta.value = url; document.body.appendChild(ta); ta.select();
-        try { document.execCommand('copy'); copyBtn.textContent = 'Copied!'; setTimeout(() => copyBtn.textContent = 'Copy Link', 1800); } catch (e) {}
-        document.body.removeChild(ta);
-      }
-    });
-  }
+const copyBtn = document.getElementById("copyPageBtn");
+if (copyBtn) {
+  copyBtn.addEventListener("click", () => {
+    const url = "https://nikhilcoder6769.github.io/offline-india-tools/";
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(() => {
+        copyBtn.textContent = "Copied";
+        showToast("Link copied");
+        setTimeout(() => { copyBtn.textContent = "Copy link"; }, 1800);
+      }).catch(() => {});
+    } else {
+      const ta = document.createElement("textarea");
+      ta.value = url; document.body.appendChild(ta); ta.select();
+      try {
+        document.execCommand("copy");
+        copyBtn.textContent = "Copied";
+        showToast("Link copied");
+        setTimeout(() => { copyBtn.textContent = "Copy link"; }, 1800);
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+  });
+}
 </script>
 </body>
 </html>
